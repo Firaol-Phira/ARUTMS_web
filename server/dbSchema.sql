@@ -35,3 +35,6 @@ CREATE TABLE users(
         FOREIGN KEY (vehicleid)
         REFERENCES vehicles(vehicleid)
     )
+
+    ALTER TABLE vehicles
+DROP INDEX type;

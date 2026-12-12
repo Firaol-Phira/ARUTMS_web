@@ -1,42 +1,54 @@
-const dbConnection = require("../db/dbconfig");
+
 const bcrypt = require("bcrypt");
 
 const { StatusCodes } = require("http-status-codes");
 
 const jwt = require("jsonwebtoken");
 
+const userModel =require("../models/userModel")
+
+
 async function create(req, res) {
   const {username, email, password,role } = req.body;
+
   if (!username || !email || !password || !role) {
     return res
       .status(StatusCodes.BAD_REQUEST)
       .json({ msg: "please provide all required info" });
   }
+
+if (password.length < 8) {
+  return res
+    .status(StatusCodes.BAD_REQUEST)
+    .json({ msg: "password must be at least 8 characters" });
+}
   try {
-    const [user] = await dbConnection.query(
-      "select userid, username from users where username = ? or email = ?",
-      [username, email],
-    );
+       //Ask model
+    const user=await userModel.byunemail(
+      username,email
+    )
     if (user.length > 0) {
       return res
         .status(StatusCodes.BAD_REQUEST)
         .json({ msg: "user already created" });
     }
 
-    if (password.length < 8) {
-      return res
-        .status(StatusCodes.BAD_REQUEST)
-        .json({ msg: "password must be at least 8 characters" });
-    }
-    //encrypt the password
+    //Hash the password
     const salt = await bcrypt.genSalt(10);
     const hashedpassword = await bcrypt.hash(password, salt);
 
-    const [result]=await dbConnection.query(
-      "INSERT INTO users (username,email,password,role) VALUES (?,?,?,?)",
-      [username, email, hashedpassword, role],
+    //Ask model to insert
+
+    const result = await userModel.createUser(
+      username,
+      email,
+      hashedpassword,
+      role,
     );
-    return res.status(StatusCodes.CREATED).json({ msg: "user created",userid:result.insertId});
+    
+    return res
+      .status(StatusCodes.CREATED)
+      .json({ msg: "user created", userid:result.insertId});
   } catch (error) {
     console.log(error.message);
     return res
@@ -55,11 +67,9 @@ async function login(req, res) {
       .json({ error: "please enter all required feilds" });
   }
   try {
-    const [user] = await dbConnection.query(
-      "SELECT userid,username,password ,role from users where email = ?",
-      [email],
-    );
-
+//ask by email
+      const user = await userModel.byemail(email);
+  
     if (user.length == 0) {
       return res
         .status(StatusCodes.BAD_REQUEST)

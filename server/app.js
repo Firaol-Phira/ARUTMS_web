@@ -11,6 +11,10 @@ const dbConnection = require("./db/dbconfig");
 
 const userRouter = require("./routes/userRoutes")
 
+const vehicleRouter=require("./routes/vehicleRouter")
+
+const serviceRouter = require("./routes/serviceRouter");
+
 //middleware
 
 app.use(cors())
@@ -21,6 +25,10 @@ app.use(express.json())
 //use
 
 app.use("/api/users",userRouter)
+
+app.use("/api/vehicle",vehicleRouter)
+
+app.use("/api/service", serviceRouter);
 
 async function start() {
     try {
