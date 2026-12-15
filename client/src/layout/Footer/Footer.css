@@ -1,0 +1,22 @@
+.conOfF{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 50px;
+    border-top: 1px solid;
+    background-color: #142B4A;
+    color: white;
+}
+.sig{
+    display: flex;
+    gap: 20px;
+    align-items: center;
+
+}
+.sig a i{
+    text-decoration: none;
+    color: white;
+    
+}
+

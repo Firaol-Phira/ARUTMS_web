@@ -20,10 +20,19 @@
     background-color:#0D9488 ;
 
 }
+.btnm:hover{
+   
+    background-color: #c5df32;
+
+}
+
 
 .custom-toggler{
     outline: none !important;
   box-shadow: none !important;
   border: none !important;
   
+}
+.main-header{
+    background-color:#7f9bc1b3;
 }

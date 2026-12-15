@@ -1,0 +1,43 @@
+*{
+    margin: 0px;
+    padding: 0px;
+}
+.cta{
+    margin-top: 50px;
+    margin-bottom: 50px;
+    padding: 50px;
+}
+.spa{
+
+    color:#c5df32 ;
+
+}
+.porlink{
+  background-color:#64748B;
+   color:white
+
+}
+.porlink:hover{
+    background-color: #c5df32;
+
+}
+.conlink:hover{
+    background-color: #c5df32;
+
+}
+.conlink{
+    background-color:#0D9488 ;
+     color:white
+
+}
+.link{
+    margin-top: 35px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+.text{
+    padding:5px 50px;
+}
