@@ -1,0 +1,87 @@
+:root {
+  --arutms-navy: #142b4a;
+  --arutms-link: #0d6efd;
+  --arutms-bg: #d4ddee;
+}
+.dash {
+  height: 100vh;
+}
+
+.dashmain {
+ width: 100%;
+  min-width: 0;
+}
+
+.sidewrapper {
+  --bs-offcanvas-width: 260px;
+  --bs-offcanvas-bg: var(var(--arutms-navy));
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  background: var(--arutms-navy);
+}
+.sidebar {
+  width: 100%;
+  min-height: 100%;
+  background: var(--arutms-navy);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px;
+}
+.ARUTMS {
+  color: white;
+  font-weight: 700;
+}
+.sidelink {
+  display: flex;
+  gap: 10px;
+  text-decoration: none;
+  color: rgba(238, 238, 238, 0.774);
+  padding: 10px;
+}
+.sidelink:hover {
+  background-color: #0d9488;
+  border-radius: 12px;
+}
+.sidelink:active {
+  background-color: #2dff6c;
+  border-radius: 12px;
+}
+.tokko img {
+  width: 35px;
+}
+.topbar {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 0px 5px;
+  border-bottom: 1px solid #142b4a;
+}
+.house {
+  color: #142b4a;
+  text-decoration: none;
+}
+.house i {
+  font-size: 1.7rem;
+}
+.lama{
+    display: flex;
+    gap: 10px;
+}
+@media (min-width:992px){
+    .sidewrapper{
+        width: 260px;
+        height: 100vh;
+        top: 0;
+        left: 0;
+        z-index: 1000px;
+    }
+    .dashmain{
+        margin-left: 260px;
+        width: calc(100%-260px);
+    }
+}

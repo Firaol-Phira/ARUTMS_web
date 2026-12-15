@@ -9,8 +9,8 @@ async function authMiddleware(req,res,next) {
     const token=authheader.split(' ')[1]
 
     try {
-        const {userid,username}=jwt.verify(token, process.env.JWT_SECRET);
-        req.user={ userid,username};
+        const {userid,username,role}=jwt.verify(token, process.env.JWT_SECRET);
+        req.user={ userid,username,role};
         next()
         
     } catch (error) {

@@ -1,5 +1,5 @@
 import React from 'react'
-import logo from "../../assets/logo.png"
+import logo from "../../../assets/logo.png"
 import Header from '../Header/Header'
 import Footer from '../Footer/Footer'
 import { Outlet } from 'react-router-dom'

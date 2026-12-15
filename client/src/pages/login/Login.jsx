@@ -38,8 +38,16 @@ console.log("login seccessfully")
       console.log("Authenticated user:",userData);
 
       setUser(userData)
-      navigate("/");
-    } catch (error) {
+      if(userData.role==="manager"){
+        navigate("/manager")
+      }else if(userData.role==="driver"){
+        navigate("/driver")
+        
+    } else if(userData.role==="user"){
+ navigate("/user")
+    }
+  }
+    catch (error) {
       console.log("Status:", error.response?.status);
       console.log("Back-end message:", error.response?.data);
       console.log("Error:", error.message);

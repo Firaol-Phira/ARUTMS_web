@@ -1,13 +1,18 @@
 import { useState, useEffect } from "react";
-import {Routes, Route } from "react-router-dom";
+import {Routes, Route ,Navigate} from "react-router-dom";
 import "./App.css";
 import axios from "./axiosConfig";
 
 import { AppState } from "./AppState";
 import Login from "./pages/login/login";
-import Home from "./pages/home/home";
+
 import ProtectedRoute from "./protectedRoute";
-import Layout from "./layout/Layout/Layout";
+import Layout from "./layout/Main/Layout/Layout";
+import Home from "./pages/home/Home";
+import Dashboard from "./layout/dashboard/Dashboard";
+import Vehicle from "./components/manager/vehicle/Vehicle";
+import UserCreate from "./components/manager/usercreate/UserCreate";
+import Service from "./components/Service/Service";
 
 
 function App() {
@@ -38,6 +43,7 @@ function App() {
   return (
     <AppState.Provider value={{ user, setUser, loading }}>
       <Routes>
+        
         <Route path="/login" element={<Login />} />
         {/*Protected router*/}
         <Route>
@@ -45,6 +51,39 @@ function App() {
             <Route element={<ProtectedRoute />}>
               <Route path="/" element={<Home />} />
             </Route>
+          </Route>
+        </Route>
+
+        {/* Manager Dashboard */}
+        <Route element={<ProtectedRoute roles={["manager"]} />}>
+          <Route element={<Dashboard />}>
+            <Route
+              path="/manager"
+              element={<Navigate to="/manager/users" replace />}
+            />
+            <Route path="/manager/users" element={<UserCreate />} />
+            <Route path="/manager/vehicle" element={<Vehicle />} />
+            <Route path="/manager/service" element={<Service />} />
+          </Route>
+        </Route>
+        {/* Driver */}
+        <Route element={<ProtectedRoute roles={["driver"]} />}>
+          <Route element={<Dashboard />}>
+            <Route
+              path="/driver"
+              element={<Navigate to="/driver/service" replace />}
+            />
+            <Route path="/driver/service" element={<Service />} />
+          </Route>
+        </Route>
+        {/* User */}
+        <Route element={<ProtectedRoute roles={["user"]} />}>
+          <Route element={<Dashboard />}>
+            <Route
+              path="/user"
+              element={<Navigate to="/user/service" replace />}
+            />
+            <Route path="/user/service" element={<Service />} />
           </Route>
         </Route>
       </Routes>

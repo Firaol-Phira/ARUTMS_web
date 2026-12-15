@@ -2,7 +2,7 @@ import React, { useEffect,useState } from "react";
 
 import {Link ,useLocation } from "react-router-dom";
 
-import logo from "../../assets/logo.png";
+import logo from "../../../assets/logo.png";
 import "./Header.css"
 function Header() {
   const location = useLocation();
@@ -86,7 +86,7 @@ function Header() {
                 {/* For sign in */}
                 <li className="nav-item ms-md-3 mt-2 mt-lg-0">
                   <Link
-                    to="/portal"
+                    to="/login"
                     className="btnm rounded-pill px-4 shadow-sm"
                   >
                     Portal

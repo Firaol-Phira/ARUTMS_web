@@ -103,10 +103,10 @@ async function login(req, res) {
 }
 
 async function me(req,res) {
-const {userid, username } =req.user;
+const {userid, username ,role} =req.user;
     
 
-    res.status(StatusCodes.OK).json({msg:"valid users",userid,username})
+    res.status(StatusCodes.OK).json({msg:"valid users",userid,username,role})
     
 }
 
