@@ -10,7 +10,7 @@ function Home() {
       <Message />
       <Des />
       <Call/>
-      <h1>aha</h1>
+     
     </div>
   );
 }
