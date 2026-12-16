@@ -5,6 +5,7 @@ const { StatusCodes } = require("http-status-codes");
 
 const jwt = require("jsonwebtoken");
 
+const crypto=require("crypto")
 const userModel =require("../models/userModel")
 
 
@@ -106,8 +107,68 @@ async function me(req,res) {
 const {userid, username ,role} =req.user;
     
 
-    res.status(StatusCodes.OK).json({msg:"valid users",userid,username,role})
+   return res.status(StatusCodes.OK).json({msg:"valid users",userid,username,role})
     
 }
 
-module.exports = { login, create, me };
+async function getUsers(req,res) {
+  
+  if(req.user.role !=="manager"){
+    return res.status(StatusCodes.FORBIDDEN).json({msg:"you are not allowed to view all users"})
+
+  }
+  try {
+    const users=await userModel.allusers();
+
+    return res.status(StatusCodes.OK).json({msg:"user fetched",users})
+
+    
+  } catch (error) {
+    console.log(error.message);
+    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({msg:"something went wrong"})
+    
+  }
+  
+}
+
+async function resetPassword(req,res) {
+  const userid=req.params.userid;
+  if(!Number.isInteger(Number(userid))|| Number(userid)<=0){
+    return res.status(StatusCodes.BAD_REQUEST).json({msg:"invalid user id"})
+  }
+  if(req.user.role !=="manager"){
+    return res.status(StatusCodes.FORBIDDEN).json({
+      msg:"you are not allowed to reset passwords"
+    })
+  }
+
+  try {
+    const user=await userModel.byid(userid)
+    if (user.length === 0) {
+      return res.status(StatusCodes.NOT_FOUND).json({
+        msg: "user not found",
+      });
+    }
+    const newPassword=crypto.randomBytes(6).toString("hex");
+    const salt = await bcrypt.genSalt(10);
+
+    const hashedpassword= await bcrypt.hash(newPassword,salt);
+    await userModel.updatePassword(userid,hashedpassword);
+     return res.status(StatusCodes.OK).json({
+       msg: "Password reset",
+       username:user[0].username,
+       email:user[0].email,
+       password:newPassword,
+
+     });
+    
+  } catch (error) {
+    console.log(error.message)
+    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({msg:"Something went wrong"})
+    
+  }
+  
+}
+
+
+module.exports = { login, create, me,getUsers,resetPassword};

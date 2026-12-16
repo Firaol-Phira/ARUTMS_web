@@ -1,15 +1,19 @@
 import React, { useRef, useContext } from "react";
-import { AppState } from "../../AppState";
 
 import logo from "../../assets/logo.png"
-import { useNavigate } from "react-router-dom";
-import axios from "../../axiosConfig";
+import { useNavigate } from 
+"react-router-dom";
+import axios from "../../axiosConfig"
 import "./Login.css";
+import { AppState } from "../../AppState";
 function Login() {
-  const { setUser } = useContext(AppState);
+ 
   const navigate = useNavigate();
   const emailDom = useRef();
   const passwordDom = useRef();
+
+  const {setUser}=useContext(AppState);
+
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -28,29 +32,29 @@ function Login() {
         email: emailValue,
         password: passwordValue,
       });
-      // alert("login successfull");
-console.log("login seccessfully")
-      console.log("login response:", data);
-      console.log("Token", data.token);
-      localStorage.setItem("token", data.token);
-      const{data:userData}=await axios.get("/users/me")
+    //  Successful
 
-      console.log("Authenticated user:",userData);
+     console.log("login seccessfully")
+
+
+     //save token
+     localStorage.setItem("token",data.token);
+//get authenticated
+const { data: userData } = await axios.get("/users/me");
+      console.log("User information:", userData);
+
+      //update react context
 
       setUser(userData)
-      if(userData.role==="manager"){
-        navigate("/manager")
-      }else if(userData.role==="driver"){
-        navigate("/driver")
-        
-    } else if(userData.role==="user"){
- navigate("/user")
-    }
+    
+ navigate("/",{relative:true})
+    
   }
     catch (error) {
       console.log("Status:", error.response?.status);
       console.log("Back-end message:", error.response?.data);
       console.log("Error:", error.message);
+      console.log("login error:",error.response?.data || error.message);
     }
   }
   return (

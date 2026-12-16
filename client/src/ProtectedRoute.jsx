@@ -14,6 +14,7 @@ function ProtectedRoute({roles}){
     if(roles && !roles.includes(user.role)){
         return <Navigate to="/" replace/>
     }
+    
     return <Outlet/>
 }
 export default ProtectedRoute

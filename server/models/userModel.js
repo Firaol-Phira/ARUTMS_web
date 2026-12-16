@@ -28,6 +28,24 @@ async function byunemail(username,email){
    return user;
  } 
    
- 
+ async function allusers() {
+  const [users] = await dbConnection.query(
+    "SELECT userid,username ,role from users ORDER BY userid ASC",
+  );
+  return users;
+ }
 
-module.exports = { byunemail, createUser, byemail };
+ async function byid(userid) {
+  const [user]=await dbConnection.query(
+    "SELECT userid,username,email FROM users WHERE userid=?",[userid]
+  )
+  return user;
+  
+ }
+ async function updatePassword(userid,hashedpassword) {
+  const [result]=await dbConnection.query("UPDATE users SET password = ? WHERE userid=?",[hashedpassword,userid],)
+  return result;
+  
+ }
+
+module.exports = { byunemail, createUser, byemail, allusers,byid,updatePassword };

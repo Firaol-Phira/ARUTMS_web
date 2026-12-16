@@ -61,11 +61,15 @@
   padding: 0px 5px;
   border-bottom: 1px solid #142b4a;
 }
-.house {
-  color: #142b4a;
-  text-decoration: none;
+.signout {
+  text-decoration: none ;
+  background-color: #0d9488;
+  color: white;
+  padding: 0px 5px;
+  border-radius: 12px;
+ 
 }
-.house i {
+.signout i {
   font-size: 1.7rem;
 }
 .lama{

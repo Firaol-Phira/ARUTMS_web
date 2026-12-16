@@ -4,15 +4,17 @@ import "./App.css";
 import axios from "./axiosConfig";
 
 import { AppState } from "./AppState";
-import Login from "./pages/login/login";
 
-import ProtectedRoute from "./protectedRoute";
+import Login from "./pages/login/Login";
+
+import ProtectedRoute from "./ProtectedRoute";
 import Layout from "./layout/Main/Layout/Layout";
 import Home from "./pages/home/Home";
 import Dashboard from "./layout/dashboard/Dashboard";
 import Vehicle from "./components/manager/vehicle/Vehicle";
 import UserCreate from "./components/manager/usercreate/UserCreate";
 import Service from "./components/Service/Service";
+import Portal from "./components/portal/Portal";
 
 
 function App() {
@@ -51,8 +53,13 @@ function App() {
             <Route element={<ProtectedRoute />}>
               <Route path="/" element={<Home />} />
             </Route>
+              <Route element={<ProtectedRoute />}>
+              <Route path="/portal" element={<Portal />} />
+            </Route>
           </Route>
         </Route>
+
+              
 
         {/* Manager Dashboard */}
         <Route element={<ProtectedRoute roles={["manager"]} />}>

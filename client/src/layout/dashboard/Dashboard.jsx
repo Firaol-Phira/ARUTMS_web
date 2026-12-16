@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
-import { Link, useLocation, } from "react-router-dom";
+import { Link, replace, useLocation, useNavigate, } from "react-router-dom";
 import {Offcanvas} from "bootstrap"
 import "./Dashboard.css";
 import { NavLink, Outlet } from "react-router-dom";
@@ -8,18 +8,19 @@ import logo from "../../assets/logo.png"
 
 
 function Dashboard() {
-  const {user}=useContext(AppState)
+  const {user,setUser}=useContext(AppState)
  
   const {pathname}=useLocation();
+  const navigate =useNavigate();
  
     const Menu = {
       manager: [
         { to: "/manager/users", label: "Users &Roles", icon: "bi-people" },
-        { to: "/manager/vehicle", label: "Vehicles", icon: "bi-car" },
+        { to: "/manager/vehicle", label: "Vehicles", icon: "bi-truck-front" },
         {
           to: "/manager/service",
           label: "Service-Request",
-          icon: "bi-service",
+          icon: "bi-clipboard-check",
         },
       ],
       driver: [
@@ -35,6 +36,11 @@ function Dashboard() {
       const instance=el && Offcanvas.getInstance(el);
       if(instance) instance.hide();
     },[pathname]);
+    const signOut=()=>{
+      localStorage.removeItem("token");
+      setUser(null)
+      navigate("/login",{replace:true});
+    }
   return (
     <div className="d-flex dash">
       <aside
@@ -94,7 +100,10 @@ function Dashboard() {
             >
               <i className="bi bi-list fs-5" />
             </button>
-           <img src={logo} alt="" />
+            <NavLink to="/">
+ <img src={logo} alt="" />
+            </NavLink>
+          
           </div>
 
           <div className="d-flex align-items-center gap-4 lama">
@@ -103,9 +112,10 @@ function Dashboard() {
 
               <p>{user.role}</p>
             </div>
-            <NavLink to="/" className="house">
-              <i className="bi bi-house" />
-            </NavLink>
+            <button className="signout text-decoration-none" onClick={signOut}>
+              <i className="bi bi-box-arrow-right me-1" />
+            
+            </button>
           </div>
         </header>
         <main>

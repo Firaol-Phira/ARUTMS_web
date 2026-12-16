@@ -1,0 +1,57 @@
+.fwrapper{
+   max-width: 100%;
+   overflow: hidden;
+}
+.innerWrapper{
+    padding: 20px;
+}
+.forms input{
+    width: 100%;
+    padding: 5px;
+    border-radius: 12px;
+    border:1px solid rgb(182, 181, 181);
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.forms select{
+     width: 100%;
+    padding: 5px;
+    border-radius: 12px;
+    border:1px solid rgb(182, 181, 181);
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.add{
+    margin-top: 25px;
+    padding: 10px;
+    border: 1px solid #ababab5c ;
+    border-radius: 6px;
+}
+.sub{
+    width: 100%;
+    text-align: center;
+}
+.sub button{
+    width: 100%;
+    border-radius: 6px;
+    background-color:#142b4a;
+    color: aliceblue;
+    padding: 5px;
+}
+.AccountList{
+    padding:20px;
+}
+.inneracc{
+    padding: 10px;
+    border: 1px solid #ababab5c ;
+    border-radius: 6px;
+}
+.spans{
+    display: flex;
+    gap: 10px;
+}
+
+.topacc{
+    display: flex;
+    justify-content: space-between;
+}

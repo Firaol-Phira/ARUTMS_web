@@ -86,7 +86,7 @@ function Header() {
                 {/* For sign in */}
                 <li className="nav-item ms-md-3 mt-2 mt-lg-0">
                   <Link
-                    to="/login"
+                    to="/portal"
                     className="btnm rounded-pill px-4 shadow-sm"
                   >
                     Portal
