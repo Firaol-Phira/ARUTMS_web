@@ -30,7 +30,7 @@ async function byunemail(username,email){
    
  async function allusers() {
   const [users] = await dbConnection.query(
-    "SELECT userid,username ,role from users ORDER BY userid ASC",
+    "SELECT userid,username,email ,role from users ORDER BY userid ASC",
   );
   return users;
  }

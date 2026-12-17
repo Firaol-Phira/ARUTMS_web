@@ -12,12 +12,10 @@ function UserCreate() {
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
 
-  const filtered = users.filter((u) =>
-    (u.username || "")
-      .toLowerCase()
-      .includes(search.toLowerCase())||(u.email || "")
-      .toLowerCase()
-      .includes(search.toLowerCase()),
+  const filtered = users.filter(
+    (u) =>
+      (u.username || "").toLowerCase().includes(search.toLowerCase()) ||
+      (u.email || "").toLowerCase().includes(search.toLowerCase()),
   );
 
   const load = async () => {
@@ -38,7 +36,9 @@ function UserCreate() {
     if (!window.confirm(`Reset the password for ${u.username}?`)) return;
     try {
       const { data } = await axios.post(`/users/${u.userid}/resetPassword`);
-      window.alert(`password reset for ${data.username || u.username}:${data.email || u.email})\n\n + NEW password :\n${data.password}\n\n Give this to the user. The old password no longer works`);
+      window.alert(
+        `password reset for ${data.username || u.username}:${data.email || u.email})\n\n + NEW password :\n${data.password}\n\n Give this to the user. The old password no longer works`,
+      );
     } catch (error) {
       console.log(error.response?.data || error.message);
     }
@@ -142,65 +142,68 @@ function UserCreate() {
 
       <div className="AccountList">
         <div className=" inneracc shadow">
-           <div className="topacc ">
-          <span className="spans">
-            <i className="bi bi-people" />
-            All account ({filtered.length})
-          </span>
-          <input
-            className=""
-            placeholder="Search name or email"
-            type="text"
-            name=""
-            id=""
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
-        <div className="acctable">
-          <table className="table">
-            <thead>
-              <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Role</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              {loading && (
+          <div className="topacc ">
+            <span className="spans">
+              <i className="bi bi-people" />
+              All account ({filtered.length})
+            </span>
+            <input
+              className=""
+              placeholder="Search name or email"
+              type="text"
+              name=""
+              id=""
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+          <div className="acctable">
+            <table className="table">
+              <thead>
                 <tr>
-                  <td colSpan="4">loading</td>
+                  <th>Id</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
                 </tr>
-              )}
-              {!loading && filtered.length === 0 && (
-                <tr>
-                  <td colSpan="4">No accounts found</td>
-                </tr>
-              )}
-              {!loading &&
-                filtered.map((u) => (
-                  <tr key={u.userid}>
-                    <td>
-                      {u.username}
-                      {u.userid === me.userid && <span>you</span>}
-                    </td>
-                    <td>{u.email}</td>
-                    <td>{u.role}</td>
+              </thead>
 
-                    <td>
-                      <button onClick={() => resetPassword(u)}>
-                        <i className="bi bi-key" />
-                        Reset password
-                      </button>
-                    </td>
+              <tbody>
+                {loading && (
+                  <tr>
+                    <td colSpan="4">loading</td>
                   </tr>
-                ))}
-            </tbody>
-          </table>
+                )}
+                {!loading && filtered.length === 0 && (
+                  <tr>
+                    <td colSpan="4">No accounts found</td>
+                  </tr>
+                )}
+                {!loading &&
+                  filtered.map((u) => (
+                    <tr key={u.userid}>
+                      <td>{u.userid}</td>
+                      <td>
+                        {u.username}
+                        {u.userid === me.userid && (
+                          <span className="you"> you</span>
+                        )}
+                      </td>
+                      <td>{u.email}</td>
+                      <td>{u.role}</td>
+
+                      <td>
+                        <button onClick={() => resetPassword(u)}>
+                          <i className="bi bi-key" />
+                          Reset password
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+              </tbody>
+            </table>
+          </div>
         </div>
-        </div>
-       
       </div>
     </div>
   );

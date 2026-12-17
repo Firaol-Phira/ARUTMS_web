@@ -108,7 +108,9 @@ async function updateVehicle(req, res) {
   } catch (error) {
     return res
       .status(StatusCodes.INTERNAL_SERVER_ERROR)
-      .json({ msg: "Server error / something went wrong bro" });
+      .json({ msg: "Server error / something went wrong bro" ,
+        error:error.message
+      });
   }
 }
 

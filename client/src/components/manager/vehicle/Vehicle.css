@@ -1,0 +1,85 @@
+.fwrapper {
+  max-width: 100%;
+  overflow: hidden;
+}
+.innerWrapper {
+
+  padding: 20px;
+}
+.forms input {
+  width: 100%;
+  padding: 5px;
+  border-radius: 12px;
+  border: 1px solid rgb(182, 181, 181);
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+.forms select {
+  width: 100%;
+  padding: 5px;
+  border-radius: 12px;
+  border: 1px solid rgb(182, 181, 181);
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+.add {
+  margin-top: 25px;
+  padding: 10px;
+  border: 1px solid #ababab5c;
+  border-radius: 6px;
+}
+.sub {
+  width: 100%;
+  text-align: center;
+}
+.sub button {
+  width: 100%;
+  border-radius: 6px;
+  background-color: #142b4a;
+  color: aliceblue;
+  padding: 5px;
+}
+.VehicleList {
+  padding: 20px;
+}
+.inneravac {
+  padding: 10px;
+  border: 1px solid #ababab5c;
+  border-radius: 6px;
+}
+.spans {
+  display: flex;
+  gap: 10px;
+}
+
+.topvec {
+  display: flex;
+  justify-content: space-between;
+}
+.you {
+  color: #0d9488;
+  font-weight: 800;
+}
+
+.change {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  min-width: 280px;
+}
+.change input {
+  width: 130px;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 1px solid #b6b5b5;
+  border-radius: 6px;
+}
+.btna {
+  white-space: nowrap;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  background-color: #142b4a;
+  color: white;
+}
