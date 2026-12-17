@@ -13,8 +13,12 @@ import Home from "./pages/home/Home";
 import Dashboard from "./layout/dashboard/Dashboard";
 import Vehicle from "./components/manager/vehicle/Vehicle";
 import UserCreate from "./components/manager/usercreate/UserCreate";
-import Service from "./components/Service/Service";
+
 import Portal from "./components/portal/Portal";
+import ServiceU from "./components/user/service/ServiceU";
+
+import ServiceM from "./components/manager/Service/ServiceM";
+import ServiceD from "./components/Driver/service/ServiceD";
 
 
 function App() {
@@ -70,7 +74,7 @@ function App() {
             />
             <Route path="/manager/users" element={<UserCreate />} />
             <Route path="/manager/vehicle" element={<Vehicle />} />
-            <Route path="/manager/service" element={<Service />} />
+            <Route path="/manager/service" element={<ServiceM/>} />
           </Route>
         </Route>
         {/* Driver */}
@@ -80,7 +84,7 @@ function App() {
               path="/driver"
               element={<Navigate to="/driver/service" replace />}
             />
-            <Route path="/driver/service" element={<Service />} />
+            <Route path="/driver/service" element={<ServiceD />} />
           </Route>
         </Route>
         {/* User */}
@@ -90,7 +94,7 @@ function App() {
               path="/user"
               element={<Navigate to="/user/service" replace />}
             />
-            <Route path="/user/service" element={<Service />} />
+            <Route path="/user/service" element={<ServiceU />} />
           </Route>
         </Route>
       </Routes>
