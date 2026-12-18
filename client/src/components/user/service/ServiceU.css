@@ -1,0 +1,57 @@
+.suwrapper{
+   max-width: 100%;
+   overflow: hidden;
+}
+.createWrappersu{
+    padding: 20px;
+}
+.formsu input{
+    width: 100%;
+    padding: 5px;
+    border-radius: 12px;
+    border:1px solid rgb(182, 181, 181);
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.formsu select{
+     width: 100%;
+    padding: 5px;
+    border-radius: 12px;
+    border:1px solid rgb(182, 181, 181);
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.addsu{
+    margin-top: 25px;
+    padding: 10px;
+    border: 1px solid #ababab5c ;
+    border-radius: 6px;
+}
+.subsu{
+    width: 100%;
+    text-align: center;
+}
+.subsu button{
+    width: 100%;
+    border-radius: 6px;
+    background-color:#142b4a;
+    color: aliceblue;
+    padding: 5px;
+}
+.suserviceList{
+    padding:20px;
+}
+.innerser{
+    padding: 10px;
+    border: 1px solid #ababab5c ;
+    border-radius: 6px;
+}
+.spans{
+    display: flex;
+    gap: 10px;
+}
+
+.topser{
+    display: flex;
+    justify-content: space-between;
+}

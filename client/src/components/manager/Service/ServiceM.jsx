@@ -40,15 +40,15 @@ function ServiceM() {
       (s.purpose || "").toLowerCase().includes(search.toLowerCase()),
   );
   return (
-    <div className="VehicleList">
-      <div className=" inneravac shadow">
-        <div className="topvec ">
+    <div className="servicelist">
+      <div className=" innerserm shadow">
+        <div className="topser ">
           <span className="spans">
             <i className="bi bi-people" />
             All Service Requests({filtered.length})
           </span>
         </div>
-        <div className="acctable">
+        <div className="sertable">
           <table className="table">
             <thead>
               <tr>
@@ -90,7 +90,8 @@ function ServiceM() {
                           className="btn btn-success btn-sm"
                           onClick={() => approve(s.serviceid)}
                         >
-                         <i className="bi bi-chech-fill"/>Approve
+                          <i className="bi bi-chech-fill" />
+                          Approve
                         </button>
                       ) : s.status === "verified" ? (
                         <span className="text-success">

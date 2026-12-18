@@ -1,0 +1,15 @@
+.servicelist {
+  padding: 20px;
+}
+.innerserm {
+  padding: 10px;
+  border: 1px solid #ababab5c;
+  border-radius: 6px;
+}
+.topser {
+  display: flex;
+  justify-content: space-between;
+}
+.sertable{
+    
+}

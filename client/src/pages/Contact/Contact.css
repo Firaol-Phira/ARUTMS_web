@@ -1,0 +1,89 @@
+.conttop{
+    
+    text-align: center;
+    background-color:#142B4A ;
+    color: white;
+    padding: 50px;
+}
+.conttop span{
+     padding: 5px 15px;
+    font-weight: 800;
+    border: 2px solid #0D9488;
+    border-radius: 10px;
+ background-color: #0d94892d;
+}
+.conttop h1{
+    margin-top: 25px;
+}
+.bothcm{
+    padding: 50px;
+}
+.of{
+padding: 5px 15px;
+    font-weight: 800;
+    border-bottom: 2px solid #0D9488;
+    border-radius: 10px;
+ background-color: #0d94892d;
+
+}
+.social{
+    padding: 25px;
+    border-radius: 16px;
+    border-left: 5px solid #0D9488;
+    margin-bottom: 35px;
+}
+.formc{
+     padding: 25px;
+    border-radius: 16px;
+    border-top: 5px solid #0D9488;
+}
+.social h1{
+    margin-top: 15px;
+}
+.listt ul{
+    padding: 0px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    list-style: none;
+}
+.listt ul li{
+    display: flex;
+    gap: 10px;
+}
+.in{
+    display: flex;
+    flex-direction: column;
+}
+.listt ul li i{
+    
+    font-size: 30px;
+}
+.in a{
+    text-decoration: none;
+    color: black;
+}
+
+
+
+.formform input{
+    width: 100%;
+    padding: 5px;
+    border-radius: 12px;
+    border:1px solid rgb(182, 181, 181);
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.formform select{
+     width: 100%;
+    padding: 5px;
+    border-radius: 12px;
+    border:1px solid rgb(182, 181, 181);
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.formform textarea{
+    width: 100%;
+    padding: 20px;
+}

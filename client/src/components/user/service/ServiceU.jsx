@@ -80,21 +80,21 @@ alert("create")
       (s.purpose || "").toLowerCase().includes(search.toLowerCase())
   );
   return (
-    <div className="fwrapper">
-      <div className="createWrapper">
-        <div className="innerWrapper">
+    <div className="suwrapper">
+      <div className="createWrappersu">
+        <div className="innerWrappersu">
           <div className="top">
             <h3>Put your request and get service</h3>
           </div>
-          <div className="add shadow">
+          <div className="addsu shadow">
             <div>
               <p className="d-flex gap-2">
                 <i className="bi bi-person-plus " />
                 <span>Add a request</span>
               </p>
             </div>
-            <div className="forms">
-              <form className="forms" onSubmit={createService}>
+            <div className="formsu">
+              <form className="formsu" onSubmit={createService}>
                 <div className="row">
                   <div className="col-12 col-md-6 col-xl-3">
                     <select ref={typeDom} defaultValue="">
@@ -123,7 +123,7 @@ alert("create")
                     />
                   </div>
                   <br />
-                  <div className="sub col-12 col-xl-2">
+                  <div className="subsu col-12 col-xl-2">
                     <button type="submit">Put Request</button>
                   </div>
                 </div>
@@ -134,9 +134,9 @@ alert("create")
         </div>
       </div>
 
-      <div className="VehicleList">
-        <div className=" inneravac shadow">
-          <div className="topvec ">
+      <div className="suserviceList">
+        <div className=" innerser shadow">
+          <div className="topser ">
             <span className="spans">
               <i className="bi bi-people" />
               All Request ({filtered.length})
@@ -176,21 +176,27 @@ alert("create")
                       <td>{s.destination}</td>
                       <td>{s.purpose}</td>
                       <td>{s.status}</td>
-                      <td>{s.status==="user_confirmed"?(
-                        <span className="text-seccess">
-                          <i className="bi bi-check-circle-fill"/> Confirmed
-                        </span>
-                      ):s.status==="verified"?(
-                        <span className="text-success">
-                          <i className="bi bi-patch-check-fill"/>Approved
-                        </span>
-                      ):s.status==="canceled"?(
-                        <span className="text-danger">Canceled</span>
-                      ):(
-                        <button className="btn btn-primary btn-sm"
-                        onClick={()=>confirmService(s.serviceid)}>Confirm Completed</button>
-                      )
-                      }</td>
+                      <td>
+                        {s.status === "user_confirmed" ? (
+                          <span className="text-seccess">
+                            <i className="bi bi-check-circle-fill" /> Confirmed
+                          </span>
+                        ) : s.status === "verified" ? (
+                          <span className="text-success">
+                            <i className="bi bi-patch-check-fill" />
+                            Approved
+                          </span>
+                        ) : s.status === "canceled" ? (
+                          <span className="text-danger">Canceled</span>
+                        ) : (
+                          <button
+                            className="btn btn-primary btn-sm"
+                            onClick={() => confirmService(s.serviceid)}
+                          >
+                            Confirm Completed
+                          </button>
+                        )}
+                      </td>
                     </tr>
                   ))}
               </tbody>

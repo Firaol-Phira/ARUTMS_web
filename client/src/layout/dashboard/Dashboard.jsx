@@ -24,10 +24,18 @@ function Dashboard() {
         },
       ],
       driver: [
-        { to: "/driver/service", label: "Service-Request", icon: "bi-truck" },
+        {
+          to: "/driver/service",
+          label: "Service-Request",
+          icon: "bi-clipboard-check",
+        },
       ],
       user: [
-        { to: "/users/service", label: "Service-Request", icon: "bi-service" },
+        {
+          to: "/users/service",
+          label: "Service-Request",
+          icon: "bi-clipboard-check",
+        },
       ],
     };
 
@@ -73,9 +81,9 @@ function Dashboard() {
                   <span>{m.label}</span>
                 </NavLink>
               ))}
-              <NavLink to="changePassword" className="sidelink">
+              {/* <NavLink to="changePassword" className="sidelink">
                 <i className="bi bi-key me"/>Change password
-              </NavLink>
+              </NavLink> */}
             </nav>
           </div>
 

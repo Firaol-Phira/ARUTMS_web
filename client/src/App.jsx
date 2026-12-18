@@ -19,6 +19,8 @@ import ServiceU from "./components/user/service/ServiceU";
 
 import ServiceM from "./components/manager/Service/ServiceM";
 import ServiceD from "./components/Driver/service/ServiceD";
+import About from "./pages/About/About";
+import Contact from "./pages/Contact/Contact";
 
 
 function App() {
@@ -49,7 +51,6 @@ function App() {
   return (
     <AppState.Provider value={{ user, setUser, loading }}>
       <Routes>
-        
         <Route path="/login" element={<Login />} />
         {/*Protected router*/}
         <Route>
@@ -57,13 +58,17 @@ function App() {
             <Route element={<ProtectedRoute />}>
               <Route path="/" element={<Home />} />
             </Route>
-              <Route element={<ProtectedRoute />}>
+            <Route element={<ProtectedRoute />}>
               <Route path="/portal" element={<Portal />} />
+            </Route>
+            <Route element={<ProtectedRoute />}>
+              <Route path="/about" element={<About />} />
+            </Route>
+            <Route element={<ProtectedRoute />}>
+              <Route path="/contact" element={<Contact />} />
             </Route>
           </Route>
         </Route>
-
-              
 
         {/* Manager Dashboard */}
         <Route element={<ProtectedRoute roles={["manager"]} />}>
@@ -74,7 +79,7 @@ function App() {
             />
             <Route path="/manager/users" element={<UserCreate />} />
             <Route path="/manager/vehicle" element={<Vehicle />} />
-            <Route path="/manager/service" element={<ServiceM/>} />
+            <Route path="/manager/service" element={<ServiceM />} />
           </Route>
         </Route>
         {/* Driver */}

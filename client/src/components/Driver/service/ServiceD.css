@@ -1,0 +1,12 @@
+.servicelistd {
+  padding: 20px;
+}
+.innerserd {
+  padding: 10px;
+  border: 1px solid #ababab5c;
+  border-radius: 6px;
+}
+.topserd {
+  display: flex;
+  justify-content: space-between;
+}
