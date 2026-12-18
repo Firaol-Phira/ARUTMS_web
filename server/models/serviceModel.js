@@ -138,7 +138,8 @@ async function Approve(serviceid) {
     //approve
 
     await connection.query(
-      `UPDATE services SET status='verified' WHERE serviseid=?`,
+      `UPDATE services SET status='verified' WHERE serviceid=?`,
+      [serviceid]
     );
 
     //release
